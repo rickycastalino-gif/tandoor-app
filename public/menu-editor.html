@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Menu - Tandoor Hospitalities</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif; background: #faf6f1; color: #3d3029; }
+        
+        .header { background: linear-gradient(135deg, #6b4423 0%, #8b5a3c 100%); padding: 24px 40px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 8px rgba(107, 68, 35, 0.15); }
+        h1 { font-size: 28px; color: #faf6f1; font-weight: 600; }
+        .back-btn { background: #faf6f1; color: #6b4423; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: 500; }
+        .back-btn:hover { background: #f0ebe5; }
+        
+        .container { max-width: 800px; margin: 0 auto; padding: 40px 20px; }
+        
+        .section { background: white; border: 1px solid #e8ddd3; border-radius: 8px; padding: 28px; margin-bottom: 30px; }
+        .section-title { color: #6b4423; font-size: 18px; font-weight: 600; margin-bottom: 24px; }
+        
+        .config-row { display: grid; grid-template-columns: 1fr 100px; gap: 20px; align-items: center; margin-bottom: 16px; }
+        .config-label { color: #6b4423; font-weight: 500; font-size: 14px; }
+        .config-input { padding: 8px 12px; border: 1px solid #e8ddd3; border-radius: 6px; font-size: 14px; background: #faf6f1; }
+        .config-input:focus { outline: none; border-color: #d4a574; background: white; }
+        
+        button { padding: 10px 24px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 14px; transition: all 0.2s; }
+        .btn-primary { background: #6b4423; color: #faf6f1; }
+        .btn-primary:hover { background: #5a3619; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Configure Menu</h1>
+        <button class="back-btn" onclick="goBack()">← Back</button>
+    </div>
+
+    <div class="container">
+        <div class="section" id="configSection">
+            Loading...
+        </div>
+    </div>
+
+    <script>
+        const menuId = new URLSearchParams(window.location.search).get('id');
+        let categories = [];
+        let config = {};
+
+        async function loadData() {
+            const catRes = await fetch('/api/categories');
+            categories = await catRes.json() || [];
+
+            const confRes = await fetch(`/api/menu/${menuId}/config`);
+            const confData = await confRes.json() || [];
+            confData.forEach(item => {
+                config[item.category_id] = item.quantity;
+            });
+
+            displayEditor();
+        }
+
+        function displayEditor() {
+            const html = `
+                <h2 class="section-title">Set Quantity for Each Category</h2>
+                ${categories.map(cat => `
+                    <div class="config-row">
+                        <span class="config-label">${cat.name}</span>
+                        <input type="number" class="config-input" id="cat-${cat.id}" value="${config[cat.id] || 0}" min="0">
+                    </div>
+                `).join('')}
+                <button class="btn-primary" onclick="saveConfig()" style="margin-top: 24px;">Save Configuration</button>
+            `;
+            document.getElementById('configSection').innerHTML = html;
+        }
+
+        async function saveConfig() {
+            const data = [];
+            categories.forEach(cat => {
+                const qty = parseInt(document.getElementById(`cat-${cat.id}`).value) || 0;
+                if (qty > 0) {
+                    data.push({ menu_id: menuId, category_id: cat.id, quantity: qty });
+                }
+            });
+
+            const res = await fetch(`/api/menu/${menuId}/config`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+
+            if (await res.json().then(d => d.success)) {
+                alert('Menu configured!');
+                window.location.href = '/menu-manager.html';
+            }
+        }
+
+        function goBack() {
+            window.location.href = '/menu-manager.html';
+        }
+
+        loadData();
+    </script>
+</body>
+</html>
