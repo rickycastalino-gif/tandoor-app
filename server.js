@@ -220,6 +220,25 @@ app.get('/api/menu-items', (req, res) => {
     });
 });
 
+
+// Customer endpoints
+app.post('/api/create-customer', (req, res) => {
+    const { customer_name, email, phone } = req.body;
+    const unique_link = require('crypto').randomBytes(8).toString('hex');
+    
+    db.run('INSERT INTO customers (customer_name, email, phone, unique_link) VALUES (?, ?, ?, ?)',
+        [customer_name, email, phone, unique_link], function(err) {
+        if (err) return res.json({ success: false, error: err.message });
+        res.json({ success: true, unique_link });
+    });
+});
+
+app.get('/api/customers', (req, res) => {
+    db.all('SELECT id, customer_name, email, phone, unique_link, created_at FROM customers ORDER BY created_at DESC', (err, rows) => {
+        res.json(rows || []);
+    });
+});
+
 app.listen(PORT, () => {
     console.log(`Tandoor App running on port ${PORT}`);
 });
