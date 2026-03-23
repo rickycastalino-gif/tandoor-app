@@ -9,39 +9,53 @@
         body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fafafa; color: #2c2c2c; }
         
         .header { background: white; padding: 24px 40px; border-bottom: 1px solid #e0e0e0; display: flex; justify-content: space-between; align-items: center; }
-        h1 { font-family: 'Georgia', serif; font-size: 28px; color: #2c2c2c; font-weight: 400; letter-spacing: 0.5px; }
+        h1 { font-family: 'Georgia', serif; font-size: 28px; color: #2c2c2c; font-weight: 400; }
+        .logout-btn { background: #ff006e; color: white; border: none; padding: 10px 20px; border-radius: 0; cursor: pointer; font-weight: 700; font-size: 11px; text-transform: uppercase; }
         
-        .logout-btn { background: #ff006e; color: white; border: none; padding: 10px 20px; border-radius: 0; cursor: pointer; font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
-        .logout-btn:hover { background: #e50050; }
+        .container { max-width: 1400px; margin: 0 auto; padding: 40px 20px; }
         
-        .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+        .top-buttons { display: flex; gap: 12px; margin-bottom: 30px; }
+        .btn { padding: 12px 24px; border: 1px solid #e0e0e0; background: white; color: #2c2c2c; border-radius: 0; cursor: pointer; font-weight: 700; font-size: 11px; text-transform: uppercase; }
+        .btn-primary { background: #ff006e; color: white; border-color: #ff006e; }
         
-        .tabs { display: flex; gap: 0; margin-bottom: 40px; border-bottom: 1px solid #e0e0e0; }
-        .tab { padding: 14px 20px; color: #999; border: none; background: none; cursor: pointer; font-weight: 600; border-bottom: 3px solid transparent; font-size: 13px; }
+        .tabs { display: flex; gap: 0; margin-bottom: 30px; border-bottom: 1px solid #e0e0e0; }
+        .tab { padding: 14px 20px; color: #999; border: none; background: none; cursor: pointer; font-weight: 600; border-bottom: 3px solid transparent; }
         .tab.active { color: #2c2c2c; border-bottom-color: #ff006e; }
         
         .tab-content { display: none; }
         .tab-content.active { display: block; }
         
-        .top-buttons { display: flex; gap: 12px; margin-bottom: 30px; }
-        .btn { padding: 12px 24px; border: 1px solid #e0e0e0; background: white; color: #2c2c2c; border-radius: 0; cursor: pointer; font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; transition: all 0.2s; }
-        .btn:hover { border-color: #ff006e; color: #ff006e; }
-        .btn-primary { background: #ff006e; color: white; border-color: #ff006e; }
-        .btn-primary:hover { background: #e50050; border-color: #e50050; }
-        
         .orders-table { width: 100%; border-collapse: collapse; background: white; }
-        .orders-table th { background: #f5f5f5; padding: 16px; text-align: left; font-weight: 600; font-size: 11px; color: #666; border-bottom: 1px solid #e0e0e0; text-transform: uppercase; letter-spacing: 0.5px; }
-        .orders-table td { padding: 16px; border-bottom: 1px solid #e0e0e0; }
+        .orders-table th { background: #f5f5f5; padding: 14px; text-align: left; font-weight: 600; font-size: 11px; color: #666; border-bottom: 1px solid #e0e0e0; text-transform: uppercase; }
+        .orders-table td { padding: 14px; border-bottom: 1px solid #e0e0e0; }
         .orders-table tr:hover { background: #fafafa; }
         
-        .status-badge { padding: 6px 12px; border-radius: 0; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+        .status-badge { padding: 6px 12px; border-radius: 0; font-size: 11px; font-weight: 700; text-transform: uppercase; }
         .status-pending { background: #fff3e0; color: #e65100; }
         .status-confirmed { background: #e8f5e9; color: #1b5e20; }
         
+        .view-btn { background: #ff006e; color: white; border: none; padding: 6px 12px; border-radius: 0; cursor: pointer; font-weight: 600; font-size: 11px; text-transform: uppercase; }
+        
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center; }
+        .modal.active { display: flex; }
+        .modal-content { background: white; padding: 40px; border-radius: 0; max-width: 700px; width: 90%; max-height: 90vh; overflow-y: auto; }
+        .modal-close { float: right; background: none; border: none; font-size: 28px; cursor: pointer; color: #2c2c2c; padding: 0; width: 30px; height: 30px; }
+        .modal-title { font-size: 20px; font-weight: 700; margin-bottom: 20px; margin-top: 20px; }
+        .modal-section { margin-bottom: 24px; }
+        .modal-section-title { font-weight: 700; color: #999; font-size: 11px; text-transform: uppercase; margin-bottom: 12px; }
+        .modal-field { margin-bottom: 14px; }
+        .modal-label { font-weight: 700; color: #999; font-size: 11px; text-transform: uppercase; }
+        .modal-value { color: #2c2c2c; margin-top: 4px; font-size: 14px; }
+        
+        .dishes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 12px; }
+        .dish-item { background: #f5f5f5; padding: 12px; border-radius: 4px; }
+        .dish-category { font-weight: 700; color: #ff006e; font-size: 11px; text-transform: uppercase; margin-bottom: 6px; }
+        .dish-name { color: #2c2c2c; font-size: 13px; }
+        
         .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
-        .stat-card { background: white; padding: 24px; border: 1px solid #e0e0e0; border-radius: 0; }
-        .stat-label { color: #999; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; }
-        .stat-value { font-family: 'Georgia', serif; font-size: 36px; color: #ff006e; font-weight: 400; }
+        .stat-card { background: white; padding: 24px; border: 1px solid #e0e0e0; }
+        .stat-label { color: #999; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+        .stat-value { font-family: 'Georgia', serif; font-size: 36px; color: #ff006e; margin-top: 8px; }
     </style>
 </head>
 <body>
@@ -66,9 +80,11 @@
                 <thead>
                     <tr>
                         <th>Order ID</th>
-                        <th>Customer</th>
+                        <th>Customer Name</th>
                         <th>Email</th>
+                        <th>Phone</th>
                         <th>Event Date</th>
+                        <th>Location</th>
                         <th>Guests</th>
                         <th>Menu</th>
                         <th>Status</th>
@@ -77,13 +93,21 @@
                     </tr>
                 </thead>
                 <tbody id="ordersTableBody">
-                    <tr><td colspan="9" style="text-align: center; padding: 40px;">Loading...</td></tr>
+                    <tr><td colspan="11" style="text-align: center; padding: 40px;">Loading...</td></tr>
                 </tbody>
             </table>
         </div>
 
         <div id="stats-tab" class="tab-content">
             <div class="stats-grid" id="statsContent"></div>
+        </div>
+    </div>
+
+    <!-- Order Details Modal -->
+    <div class="modal" id="orderModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div id="modalBody"></div>
         </div>
     </div>
 
@@ -103,7 +127,7 @@
         function displayOrders() {
             const tbody = document.getElementById('ordersTableBody');
             if (!orders.length) {
-                tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:40px;">No orders</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="11" style="text-align:center;padding:40px;">No orders</td></tr>';
                 return;
             }
             tbody.innerHTML = orders.map(o => `
@@ -111,14 +135,119 @@
                     <td>#${o.id}</td>
                     <td>${o.customer_name}</td>
                     <td>${o.email}</td>
+                    <td>${o.phone}</td>
                     <td>${o.event_date}</td>
+                    <td>${o.event_location}</td>
                     <td>${o.guest_count}</td>
                     <td>${o.menu_choice}</td>
                     <td><span class="status-badge status-${o.status}">${o.status}</span></td>
                     <td>₹${o.quoted_price || '-'}</td>
-                    <td><button class="btn" onclick="alert('Order #${o.id}\\n${o.customer_name}\\n${o.event_date}\\nGuests: ${o.guest_count}\\nStatus: ${o.status}')">View</button></td>
+                    <td><button class="view-btn" onclick="viewOrder(${o.id})">View</button></td>
                 </tr>
             `).join('');
+        }
+
+        function viewOrder(orderId) {
+            const order = orders.find(o => o.id === orderId);
+            if (!order) return;
+
+            let menuItems = { dishes: {}, special_notes: '' };
+            try {
+                menuItems = JSON.parse(order.menu_items);
+            } catch (e) {
+                console.error('Error parsing menu items:', e);
+            }
+
+            // Build dishes HTML
+            let dishesHtml = '';
+            if (menuItems.dishes && Object.keys(menuItems.dishes).length > 0) {
+                dishesHtml = '<div class="dishes-grid">';
+                Object.entries(menuItems.dishes).forEach(([category, dishes]) => {
+                    const dishArray = Array.isArray(dishes) ? dishes : [dishes];
+                    dishArray.forEach((dish, idx) => {
+                        if (dish) {
+                            dishesHtml += `
+                                <div class="dish-item">
+                                    <div class="dish-category">${category}</div>
+                                    <div class="dish-name">${dish}</div>
+                                </div>
+                            `;
+                        }
+                    });
+                });
+                dishesHtml += '</div>';
+            }
+
+            const html = `
+                <div class="modal-title">Order #${order.id}</div>
+                
+                <div class="modal-section">
+                    <div class="modal-section-title">Customer Information</div>
+                    <div class="modal-field">
+                        <div class="modal-label">Name</div>
+                        <div class="modal-value">${order.customer_name}</div>
+                    </div>
+                    <div class="modal-field">
+                        <div class="modal-label">Email</div>
+                        <div class="modal-value">${order.email}</div>
+                    </div>
+                    <div class="modal-field">
+                        <div class="modal-label">Phone</div>
+                        <div class="modal-value">${order.phone}</div>
+                    </div>
+                </div>
+                
+                <div class="modal-section">
+                    <div class="modal-section-title">Event Details</div>
+                    <div class="modal-field">
+                        <div class="modal-label">Event Date</div>
+                        <div class="modal-value">${order.event_date}</div>
+                    </div>
+                    <div class="modal-field">
+                        <div class="modal-label">Event Location</div>
+                        <div class="modal-value">${order.event_location}</div>
+                    </div>
+                    <div class="modal-field">
+                        <div class="modal-label">Number of Guests</div>
+                        <div class="modal-value">${order.guest_count}</div>
+                    </div>
+                </div>
+                
+                <div class="modal-section">
+                    <div class="modal-section-title">Menu & Dishes</div>
+                    <div class="modal-field">
+                        <div class="modal-label">Menu Selected</div>
+                        <div class="modal-value">${order.menu_choice}</div>
+                    </div>
+                    <div class="modal-field">
+                        <div class="modal-label">Selected Dishes</div>
+                        ${dishesHtml}
+                    </div>
+                </div>
+                
+                <div class="modal-section">
+                    <div class="modal-section-title">Additional Information</div>
+                    <div class="modal-field">
+                        <div class="modal-label">Special Notes</div>
+                        <div class="modal-value">${menuItems.special_notes || 'None'}</div>
+                    </div>
+                    <div class="modal-field">
+                        <div class="modal-label">Status</div>
+                        <div class="modal-value"><span class="status-badge status-${order.status}">${order.status.toUpperCase()}</span></div>
+                    </div>
+                    <div class="modal-field">
+                        <div class="modal-label">Quoted Price</div>
+                        <div class="modal-value">₹${order.quoted_price || 'Not quoted'}</div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('modalBody').innerHTML = html;
+            document.getElementById('orderModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('orderModal').classList.remove('active');
         }
 
         function loadStats() {

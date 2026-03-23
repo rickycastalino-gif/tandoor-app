@@ -33,7 +33,8 @@
         button { padding: 14px 28px; background: #ff006e; color: white; border: none; border-radius: 0; cursor: pointer; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; transition: background 0.2s; }
         button:hover { background: #e50050; }
         
-        .message { padding: 16px; border-radius: 0; margin-bottom: 20px; font-size: 13px; }
+        .message { padding: 16px; border-radius: 0; margin-bottom: 20px; font-size: 13px; display: none; }
+        .message.show { display: block; }
         .success { background: #e8f5e9; color: #1b5e20; }
         .error { background: #ffebee; color: #c62828; }
         
@@ -48,7 +49,7 @@
     </div>
 
     <div class="container">
-        <div id="message"></div>
+        <div id="message" class="message"></div>
 
         <form id="orderForm">
             <!-- Event Details -->
@@ -169,6 +170,12 @@
             selectedDishes[category][index] = dish;
         }
 
+        function showMessage(text, type) {
+            const msg = document.getElementById('message');
+            msg.textContent = text;
+            msg.className = `message show ${type}`;
+        }
+
         document.getElementById('orderForm').onsubmit = async (e) => {
             e.preventDefault();
             
@@ -178,7 +185,6 @@
                 return;
             }
 
-            // Get customer link from URL
             const link = window.location.pathname.split('/').pop();
             
             const orderData = {
@@ -201,26 +207,18 @@
 
                 const data = await res.json();
                 if (data.success) {
-                    showMessage('Order submitted successfully!', 'success');
+                    showMessage('Order submitted successfully! We will contact you soon.', 'success');
                     setTimeout(() => {
-                        document.getElementById('orderForm').reset();
-                        selectedDishes = {};
-                    }, 1500);
+                        window.location.reload();
+                    }, 3000);
                 } else {
-                    showMessage('Error: ' + data.error, 'error');
+                    showMessage('Error: ' + (data.error || 'Unknown error'), 'error');
                 }
             } catch (e) {
                 showMessage('Error: ' + e.message, 'error');
             }
         };
 
-        function showMessage(text, type) {
-            const msg = document.getElementById('message');
-            msg.textContent = text;
-            msg.className = `message ${type}`;
-        }
-
-        // Load data on page load
         async function init() {
             try {
                 const res = await fetch('/api/menu-items');
