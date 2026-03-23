@@ -77,47 +77,23 @@ app.get('/api/customer/:link', (req, res) => {
 });
 
 app.post('/api/submit-order', (req, res) => {
-    const { customer_id, event_date, event_location, guest_count, menu_choice, menu_items } = req.body;
+    const link = req.query.link;
+    const { event_date, event_location, guest_count, menu_choice, menu_items } = req.body;
     
-    db.get('SELECT * FROM customers WHERE id = ?', [customer_id], (err, customer) => {
-        if (err || !customer) return res.status(404).json({ error: 'Customer not found' });
+    db.get('SELECT * FROM customers WHERE unique_link = ?', [link], (err, customer) => {
+        if (err || !customer) return res.json({ error: 'Customer not found' });
         
         db.run(
             `INSERT INTO orders (customer_id, customer_name, email, phone, event_date, event_location, guest_count, menu_choice, menu_items, status)
              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending')`,
-            [customer_id, customer.customer_name, customer.email, customer.phone, event_date, event_location, guest_count, menu_choice, JSON.stringify(menu_items)],
+            [customer.id, customer.customer_name, customer.email, customer.phone, event_date, event_location, guest_count, menu_choice, JSON.stringify(menu_items)],
             function(err) {
-                if (err) return res.status(500).json({ error: err.message });
-                
-                const mailOptions = {
-                    from: process.env.EMAIL_USER,
-                    to: process.env.OWNER_EMAIL,
-                    subject: `🎉 New Order from ${customer.customer_name}`,
-                    html: `<h2>New Order!</h2><p><strong>Customer:</strong> ${customer.customer_name}</p><p><strong>Phone:</strong> ${customer.phone}</p><p><strong>Event Date:</strong> ${event_date}</p><p><strong>Location:</strong> ${event_location}</p><p><strong>Guests:</strong> ${guest_count}</p><p><strong>Menu:</strong> ${menu_choice}</p><p><a href="${process.env.BASE_URL}/owner-dashboard">View in Dashboard</a></p>`
-                };
-                
-                transporter.sendMail(mailOptions, (error) => {
-                    if (error) console.log('Email error:', error);
-                });
-                
+                if (err) return res.json({ error: err.message });
                 res.json({ success: true, orderId: this.lastID });
             }
         );
     });
 });
-
-app.post('/api/owner-login', (req, res) => {
-    const { password } = req.body;
-    if (password === process.env.OWNER_PASSWORD) {
-        res.json({ success: true });
-    } else {
-        res.status(401).json({ error: 'Invalid password' });
-    }
-});
-
-app.post('/api/create-customer', (req, res) => {
-    const { customer_name, email, phone } = req.body;
-    const unique_link = generateUniqueLink();
     
     db.run(
         'INSERT INTO customers (customer_name, email, phone, unique_link) VALUES (?, ?, ?, ?)',
