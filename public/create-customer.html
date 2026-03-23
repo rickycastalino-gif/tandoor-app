@@ -6,35 +6,38 @@
     <title>Create Customer - Tandoor Hospitalities</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fafafa; color: #2a2a2a; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fafafa; color: #2c2c2c; }
         
-        .header { background: white; padding: 20px 40px; border-bottom: 1px solid #e5e5e5; display: flex; justify-content: space-between; align-items: center; }
-        h1 { font-size: 24px; color: #2a2a2a; font-weight: 700; }
-        .back-btn { background: white; color: #2a2a2a; border: 1px solid #e5e5e5; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-weight: 500; }
+        .header { background: white; padding: 20px 40px; border-bottom: 1px solid #e0e0e0; display: flex; justify-content: space-between; align-items: center; }
+        h1 { font-family: 'Georgia', serif; font-size: 24px; color: #2c2c2c; font-weight: 400; }
+        .back-btn { background: white; color: #2c2c2c; border: 1px solid #e0e0e0; padding: 8px 16px; border-radius: 0; cursor: pointer; font-weight: 600; font-size: 11px; text-transform: uppercase; }
         
-        .container { max-width: 800px; margin: 0 auto; padding: 40px 20px; }
+        .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
         
-        .section { background: white; border: 1px solid #e5e5e5; border-radius: 4px; padding: 24px; margin-bottom: 30px; }
-        .section-title { color: #2a2a2a; font-size: 18px; font-weight: 700; margin-bottom: 20px; }
+        .section { background: white; border: 1px solid #e0e0e0; border-radius: 0; padding: 24px; margin-bottom: 24px; }
+        .section-title { color: #2c2c2c; font-size: 16px; font-weight: 700; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 0.5px; }
         
         .form-group { margin-bottom: 16px; }
-        label { display: block; color: #2a2a2a; font-weight: 600; font-size: 12px; margin-bottom: 6px; text-transform: uppercase; }
-        input { width: 100%; padding: 10px 12px; border: 1px solid #e5e5e5; border-radius: 4px; font-size: 14px; }
-        input:focus { outline: none; border-color: #ffd500; }
+        label { display: block; color: #2c2c2c; font-weight: 600; font-size: 11px; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+        input { width: 100%; padding: 12px; border: 1px solid #e0e0e0; border-radius: 0; font-size: 14px; }
+        input:focus { outline: none; border-color: #ff006e; background: white; }
         
-        button { padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; font-weight: 600; font-size: 14px; }
-        .btn-primary { background: #ffd500; color: #2a2a2a; }
-        .btn-primary:hover { background: #ffca00; }
+        .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        
+        button { padding: 12px 24px; background: #ff006e; color: white; border: none; border-radius: 0; cursor: pointer; font-weight: 700; font-size: 11px; text-transform: uppercase; }
+        button:hover { background: #e50050; }
+        
+        .message { padding: 14px; border-radius: 0; margin-bottom: 20px; font-size: 13px; }
+        .success { background: #e8f5e9; color: #1b5e20; }
+        .error { background: #ffebee; color: #c62828; }
         
         .customers-table { width: 100%; border-collapse: collapse; }
-        .customers-table th { background: #f9f9f9; padding: 12px; text-align: left; font-weight: 600; font-size: 12px; border-bottom: 1px solid #e5e5e5; }
-        .customers-table td { padding: 12px; border-bottom: 1px solid #e5e5e5; }
+        .customers-table th { background: #f5f5f5; padding: 12px; text-align: left; font-weight: 600; font-size: 11px; color: #666; border-bottom: 1px solid #e0e0e0; text-transform: uppercase; }
+        .customers-table td { padding: 12px; border-bottom: 1px solid #e0e0e0; font-size: 13px; }
         .customers-table tr:hover { background: #fafafa; }
         
-        .link-cell { color: #0066cc; cursor: pointer; text-decoration: underline; }
-        .message { padding: 12px; border-radius: 4px; margin-bottom: 20px; }
-        .success { background: #d4edda; color: #155724; }
-        .error { background: #f8d7da; color: #721c24; }
+        .link-copy { color: #ff006e; cursor: pointer; font-weight: 600; }
+        .link-copy:hover { text-decoration: underline; }
     </style>
 </head>
 <body>
@@ -49,19 +52,21 @@
         <div class="section">
             <div class="section-title">Add New Customer</div>
             <form id="createForm">
-                <div class="form-group">
-                    <label>Customer Name</label>
-                    <input type="text" id="customerName" placeholder="e.g., Raj Kumar" required>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Customer Name</label>
+                        <input type="text" id="customerName" placeholder="e.g., Raj Kumar" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="customerEmail" placeholder="raj@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="tel" id="customerPhone" placeholder="9876543210" required>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label>Email</label>
-                    <input type="email" id="customerEmail" placeholder="raj@example.com" required>
-                </div>
-                <div class="form-group">
-                    <label>Phone</label>
-                    <input type="tel" id="customerPhone" placeholder="9876543210" required>
-                </div>
-                <button type="submit" class="btn-primary">Create & Get Link</button>
+                <button type="submit">Create Customer</button>
             </form>
         </div>
 
@@ -74,11 +79,10 @@
                         <th>Email</th>
                         <th>Phone</th>
                         <th>Order Link</th>
-                        <th>Created</th>
                     </tr>
                 </thead>
                 <tbody id="customersBody">
-                    <tr><td colspan="5" style="text-align:center;padding:40px;">Loading...</td></tr>
+                    <tr><td colspan="4" style="text-align:center;padding:40px;">Loading customers...</td></tr>
                 </tbody>
             </table>
         </div>
@@ -89,20 +93,26 @@
 
         async function loadCustomers() {
             try {
+                console.log('Loading customers...');
                 const res = await fetch('/api/customers');
-                customers = await res.json() || [];
+                console.log('Response status:', res.status);
+                const data = await res.json();
+                console.log('Customers data:', data);
+                customers = Array.isArray(data) ? data : [];
                 displayCustomers();
             } catch (e) {
-                console.error('Error:', e);
+                console.error('Error loading customers:', e);
+                showMessage('Error loading customers: ' + e.message, 'error');
             }
         }
 
         function displayCustomers() {
             const tbody = document.getElementById('customersBody');
-            if (!customers.length) {
-                tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:40px;">No customers yet</td></tr>';
+            if (!customers || customers.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;padding:40px;">No customers yet</td></tr>';
                 return;
             }
+
             tbody.innerHTML = customers.map(c => {
                 const baseUrl = window.location.origin;
                 const link = `${baseUrl}/customer/${c.unique_link}`;
@@ -111,23 +121,27 @@
                         <td>${c.customer_name}</td>
                         <td>${c.email}</td>
                         <td>${c.phone}</td>
-                        <td><span class="link-cell" onclick="copyLink('${link}')">${c.unique_link.substring(0, 8)}...</span></td>
-                        <td>${new Date(c.created_at).toLocaleDateString()}</td>
+                        <td><span class="link-copy" onclick="copyAndShow('${link}')">${c.unique_link.substring(0, 10)}...</span></td>
                     </tr>
                 `;
             }).join('');
         }
 
-        function copyLink(link) {
-            navigator.clipboard.writeText(link);
-            showMessage('Link copied to clipboard!', 'success');
+        function copyAndShow(link) {
+            navigator.clipboard.writeText(link).then(() => {
+                showMessage('Link copied: ' + link, 'success');
+            }).catch(() => {
+                showMessage('Copy failed. Link: ' + link, 'error');
+            });
         }
 
         function showMessage(text, type) {
             const msg = document.getElementById('message');
             msg.textContent = text;
             msg.className = `message ${type}`;
-            setTimeout(() => msg.textContent = '', 3000);
+            if (type === 'success') {
+                setTimeout(() => msg.textContent = '', 4000);
+            }
         }
 
         document.getElementById('createForm').onsubmit = async (e) => {
@@ -148,11 +162,13 @@
                 const result = await res.json();
 
                 if (result.success) {
-                    showMessage('Customer created! Link: ' + window.location.origin + '/customer/' + result.unique_link, 'success');
+                    const baseUrl = window.location.origin;
+                    const fullLink = `${baseUrl}/customer/${result.unique_link}`;
+                    showMessage('Customer created! Link: ' + fullLink, 'success');
                     document.getElementById('createForm').reset();
                     loadCustomers();
                 } else {
-                    showMessage('Error: ' + result.error, 'error');
+                    showMessage('Error: ' + (result.error || 'Unknown error'), 'error');
                 }
             } catch (e) {
                 showMessage('Error: ' + e.message, 'error');
@@ -163,6 +179,7 @@
             window.location.href = '/owner-dashboard.html';
         }
 
+        // Load customers on page load
         loadCustomers();
     </script>
 </body>
