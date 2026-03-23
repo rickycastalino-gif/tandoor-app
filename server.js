@@ -117,6 +117,14 @@ app.post('/api/create-customer', (req, res) => {
     );
 });
 
+
+app.get('/api/customers', (req, res) => {
+    db.all('SELECT id, customer_name, email, phone, unique_link, created_at FROM customers ORDER BY created_at DESC', (err, rows) => {
+        if (err) return res.json({ error: err.message });
+        res.json(rows || []);
+    });
+});
+
 app.get('/api/orders', (req, res) => {
     db.all('SELECT * FROM orders ORDER BY created_at DESC', (err, rows) => {
         if (err) return res.status(500).json({ error: err.message });
