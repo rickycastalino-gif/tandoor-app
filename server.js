@@ -216,6 +216,74 @@ app.get('/api/menu-items', (req, res) => {
     });
 });
 
+app.post('/api/menu-item', (req, res) => {
+    const { category, item_name, menu_01, menu_02, menu_03 } = req.body;
+    
+    db.run(
+        'INSERT INTO menu_items (category, item_name, menu_01, menu_02, menu_03) VALUES (?, ?, ?, ?, ?)',
+        [category, item_name, menu_01 ? 1 : 0, menu_02 ? 1 : 0, menu_03 ? 1 : 0],
+        function(err) {
+            if (err) return res.json({ success: false, error: err.message });
+            res.json({ success: true, id: this.lastID });
+        }
+    );
+});
+
+app.put('/api/menu-item/:id', (req, res) => {
+    const { category, item_name, menu_01, menu_02, menu_03 } = req.body;
+    
+    db.run(
+        'UPDATE menu_items SET category = ?, item_name = ?, menu_01 = ?, menu_02 = ?, menu_03 = ? WHERE id = ?',
+        [category, item_name, menu_01 ? 1 : 0, menu_02 ? 1 : 0, menu_03 ? 1 : 0, req.params.id],
+        function(err) {
+            if (err) return res.json({ success: false, error: err.message });
+            res.json({ success: true });
+        }
+    );
+});
+
+app.delete('/api/menu-item/:id', (req, res) => {
+    db.run('DELETE FROM menu_items WHERE id = ?', [req.params.id], (err) => {
+        if (err) return res.json({ success: false, error: err.message });
+        res.json({ success: true });
+    });
+});
+
+
+app.post('/api/menu-item', (req, res) => {
+    const { category, item_name, menu_01, menu_02, menu_03 } = req.body;
+    
+    db.run(
+        'INSERT INTO menu_items (category, item_name, menu_01, menu_02, menu_03) VALUES (?, ?, ?, ?, ?)',
+        [category, item_name, menu_01 ? 1 : 0, menu_02 ? 1 : 0, menu_03 ? 1 : 0],
+        function(err) {
+            if (err) return res.json({ success: false, error: err.message });
+            res.json({ success: true, id: this.lastID });
+        }
+    );
+});
+
+app.put('/api/menu-item/:id', (req, res) => {
+    const { category, item_name, menu_01, menu_02, menu_03 } = req.body;
+    
+    db.run(
+        'UPDATE menu_items SET category = ?, item_name = ?, menu_01 = ?, menu_02 = ?, menu_03 = ? WHERE id = ?',
+        [category, item_name, menu_01 ? 1 : 0, menu_02 ? 1 : 0, menu_03 ? 1 : 0, req.params.id],
+        function(err) {
+            if (err) return res.json({ success: false, error: err.message });
+            res.json({ success: true });
+        }
+    );
+});
+
+app.delete('/api/menu-item/:id', (req, res) => {
+    db.run('DELETE FROM menu_items WHERE id = ?', [req.params.id], (err) => {
+        if (err) return res.json({ success: false, error: err.message });
+        res.json({ success: true });
+    });
+});
+
+
 app.listen(PORT, () => {
     console.log(`Tandoor App running on port ${PORT}`);
 });
