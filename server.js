@@ -94,6 +94,18 @@ app.post('/api/submit-order', (req, res) => {
         );
     });
 });
+app.post('/api/owner-login', (req, res) => {
+    const { password } = req.body;
+    if (password === process.env.OWNER_PASSWORD) {
+        res.json({ success: true });
+    } else {
+        res.status(401).json({ error: 'Invalid password' });
+    }
+});
+
+app.post('/api/create-customer', (req, res) => {
+    const { customer_name, email, phone } = req.body;
+    const unique_link = generateUniqueLink();
     
     db.run(
         'INSERT INTO customers (customer_name, email, phone, unique_link) VALUES (?, ?, ?, ?)',
@@ -192,25 +204,6 @@ app.post('/api/menu/:id/config', (req, res) => {
 
 app.get('/api/menu-items', (req, res) => {
     db.all('SELECT * FROM menu_items ORDER BY category, item_name', (err, rows) => {
-        res.json(rows || []);
-    });
-});
-
-
-// Customer endpoints
-app.post('/api/create-customer', (req, res) => {
-    const { customer_name, email, phone } = req.body;
-    const unique_link = require('crypto').randomBytes(8).toString('hex');
-    
-    db.run('INSERT INTO customers (customer_name, email, phone, unique_link) VALUES (?, ?, ?, ?)',
-        [customer_name, email, phone, unique_link], function(err) {
-        if (err) return res.json({ success: false, error: err.message });
-        res.json({ success: true, unique_link });
-    });
-});
-
-app.get('/api/customers', (req, res) => {
-    db.all('SELECT id, customer_name, email, phone, unique_link, created_at FROM customers ORDER BY created_at DESC', (err, rows) => {
         res.json(rows || []);
     });
 });
